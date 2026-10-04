@@ -11,7 +11,7 @@ import toast from 'react-hot-toast';
 
 import { Input } from '@/components/ui/Input';
 import { Button } from '@/components/ui/Button';
-import { useLoginMutation, useRegisterMutation } from '../api';
+import { useGetMeQuery, useLoginMutation, useRegisterMutation } from '../api';
 
 const loginSchema = z.object({
   email: z.string().email('Invalid email address'),
@@ -29,10 +29,17 @@ export function LoginForm({ mode = 'login' }: { mode?: 'login' | 'register' }) {
   const isRegister = mode === 'register';
   const router = useRouter();
 
+  const { data: meData } = useGetMeQuery();
   const [login, { isLoading: isLoginLoading }] = useLoginMutation();
   const [register, { isLoading: isRegisterLoading }] = useRegisterMutation();
 
   const isLoading = isLoginLoading || isRegisterLoading;
+
+  React.useEffect(() => {
+    if (meData?.user) {
+      router.push('/');
+    }
+  }, [meData, router]);
 
   const {
     register: registerField,

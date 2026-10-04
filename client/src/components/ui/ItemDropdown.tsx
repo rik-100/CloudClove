@@ -1,17 +1,18 @@
 import React from "react";
-import { MoreVerticalIcon, EyeIcon, Share2Icon, Edit2Icon, FolderInputIcon, Trash2Icon } from "lucide-react";
+import { MoreVerticalIcon, EyeIcon, Share2Icon, SparklesIcon, Edit2Icon, FolderInputIcon, Trash2Icon } from "lucide-react";
 import { Dropdown, DropdownItem } from "./Dropdown";
 
 interface ItemDropdownProps {
     item: any;
     onPreview?: (item: any) => void;
     onShare: (item: any) => void;
+    onChatWithPdf?: (item: any) => void;
     onRename: (item: any) => void;
     onMove: (item: any) => void;
     onDelete: (item: any) => void;
 }
 
-export function ItemDropdown({ item, onPreview, onShare, onRename, onMove, onDelete }: ItemDropdownProps) {
+export function ItemDropdown({ item, onPreview, onShare, onChatWithPdf, onRename, onMove, onDelete }: ItemDropdownProps) {
     return (
         <div onClick={(e) => e.stopPropagation()}>
             <Dropdown
@@ -32,6 +33,11 @@ export function ItemDropdown({ item, onPreview, onShare, onRename, onMove, onDel
                 <DropdownItem icon={Share2Icon} onClick={() => onShare(item)}>
                     Share Link
                 </DropdownItem>
+                {onChatWithPdf && (
+                    <DropdownItem icon={SparklesIcon} onClick={() => onChatWithPdf(item)}>
+                        Chat with PDF
+                    </DropdownItem>
+                )}
                 <DropdownItem icon={Edit2Icon} onClick={() => onRename(item)}>
                     Rename
                 </DropdownItem>

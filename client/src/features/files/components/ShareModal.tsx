@@ -28,7 +28,7 @@ const ShareModal = ({ item, isOpen, onClose }: { item: any; isOpen: boolean; onC
 
       const link = data.share_link;
       if (link?.token) {
-        const fullUrl = `${window.location.origin}/s/${link.token}`;
+        const fullUrl = `${window.location.origin}/share/${link.token}`;
         setGeneratedLink(fullUrl);
         setShareLinkId(link.id);
       }

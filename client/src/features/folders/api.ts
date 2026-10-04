@@ -17,7 +17,7 @@ export const foldersApi = api.injectEndpoints({
       query: (id) => `/api/folders/${id}`,
       providesTags: (result, error, id) => [{ type: 'Folder', id }],
     }),
-    createFolder: builder.mutation<FolderItem, { name: string, parent_id: string | null }>({
+    createFolder: builder.mutation<{ folder: FolderItem }, { name: string, parent_id: string | null }>({
       query: (body) => ({
         url: '/api/folders',
         method: 'POST',
@@ -30,7 +30,21 @@ export const foldersApi = api.injectEndpoints({
         url: `/api/folders/${id}`,
         method: 'DELETE',
       }),
-      invalidatesTags: ['Folder'],
+      invalidatesTags: ['Folder', 'File', 'Trash'],
+    }),
+    restoreFolder: builder.mutation<void, string>({
+      query: (id) => ({
+        url: `/api/folders/${id}/restore`,
+        method: 'POST',
+      }),
+      invalidatesTags: ['Folder', 'File', 'Trash'],
+    }),
+    permanentDeleteFolder: builder.mutation<void, string>({
+      query: (id) => ({
+        url: `/api/folders/${id}/permanent`,
+        method: 'DELETE',
+      }),
+      invalidatesTags: ['Folder', 'File', 'Trash', 'User'],
     }),
     renameFolder: builder.mutation<void, { id: string, name: string }>({
       query: ({ id, name }) => ({
@@ -44,7 +58,7 @@ export const foldersApi = api.injectEndpoints({
       query: ({ id, target_folder_id }) => ({
         url: `/api/folders/${id}/move`,
         method: 'PATCH',
-        body: { target_folder_id },
+        body: { target_parent: target_folder_id },
       }),
       invalidatesTags: ['Folder'],
     }),
@@ -56,6 +70,8 @@ export const {
   useGetFolderQuery,
   useCreateFolderMutation,
   useDeleteFolderMutation,
+  useRestoreFolderMutation,
+  usePermanentDeleteFolderMutation,
   useRenameFolderMutation,
   useMoveFolderMutation,
 } = foldersApi;

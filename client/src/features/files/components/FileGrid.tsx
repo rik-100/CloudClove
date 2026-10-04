@@ -13,6 +13,7 @@ interface FileGridProps {
   onFolderClick: (folder: FolderItem) => void;
   onPreviewFile: (file: FileItem) => void;
   onShareItem: (item: any) => void;
+  onChatWithPdf?: (file: FileItem) => void;
   onRenameItem: (item: any) => void;
   onMoveItem: (item: any) => void;
   onDeleteItem: (item: any) => void;
@@ -25,6 +26,7 @@ const FileGrid = ({
   onFolderClick,
   onPreviewFile,
   onShareItem,
+  onChatWithPdf,
   onRenameItem,
   onMoveItem,
   onDeleteItem,
@@ -78,6 +80,7 @@ const FileGrid = ({
                 file={file}
                 onPreview={onPreviewFile}
                 onShare={(item: any) => onShareItem({ ...item, item_type: 'file' })}
+                onChatWithPdf={onChatWithPdf}
                 onRename={(item: any) => onRenameItem({ ...item, item_type: 'file' })}
                 onMove={(item: any) => onMoveItem({ ...item, item_type: 'file' })}
                 onDelete={(item: any) => onDeleteItem({ ...item, item_type: 'file' })}

@@ -7,19 +7,30 @@ interface FileCardProps {
   file: any;
   onPreview: (file: any) => void;
   onShare: (file: any) => void;
+  onChatWithPdf?: (file: any) => void;
   onRename: (file: any) => void;
   onMove: (file: any) => void;
   onDelete: (file: any) => void;
 }
 
-const FileCard = ({ file, onPreview, onShare, onRename, onMove, onDelete }: FileCardProps) => {
+const FileCard = ({ file, onPreview, onShare, onChatWithPdf, onRename, onMove, onDelete }: FileCardProps) => {
+  const isPdf = file.mime_type === 'application/pdf' || file.name?.toLowerCase().endsWith('.pdf');
+
   return (
     <div className="group relative bg-white border border-slate-200 hover:border-orange-200 rounded-2xl p-4 transition-all duration-200 cursor-pointer flex flex-col justify-between">
       <div className="flex items-start justify-between gap-2 mb-3">
         <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
           {getFileIcon(file.mime_type, 'size-6')}
         </div>
-        <ItemDropdown item={file} onPreview={onPreview} onShare={onShare} onRename={onRename} onMove={onMove} onDelete={onDelete} />
+        <ItemDropdown
+          item={file}
+          onPreview={onPreview}
+          onShare={onShare}
+          onChatWithPdf={isPdf && onChatWithPdf ? () => onChatWithPdf(file) : undefined}
+          onRename={onRename}
+          onMove={onMove}
+          onDelete={onDelete}
+        />
       </div>
 
       <div>

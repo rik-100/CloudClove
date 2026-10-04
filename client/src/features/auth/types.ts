@@ -2,8 +2,10 @@ export interface User {
   id: string;
   name: string;
   email: string;
-  usedSpace: number;
-  // add other fields based on backend response
+  storage_used: number | string;
+  storage_limit: number | string;
+  created_at?: string;
+  updated_at?: string;
 }
 
 export interface LoginCredentials {

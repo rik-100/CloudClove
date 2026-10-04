@@ -39,25 +39,29 @@ const Sidebar = ({ onCreateFolderClick, isMobileOpen, setIsMobileOpen }: Sidebar
       dispatch(setIsUploading(true));
       let hasError = false;
 
-      for (const file of files) {
+      const chunkSize = 10;
+      for (let i = 0; i < files.length; i += chunkSize) {
+        const chunk = files.slice(i, i + chunkSize);
         const formData = new FormData();
-        formData.append('file', file);
+        chunk.forEach((file) => {
+          formData.append('files', file);
+        });
         if (currentFolderId) {
           formData.append('folder_id', currentFolderId);
         }
-        
+
         try {
-          await uploadFile({ formData }).unwrap();
+          await uploadFile(formData).unwrap();
         } catch (err: any) {
           console.error(err);
           hasError = true;
-          toast.error(`Failed to upload ${file.name}`);
+          toast.error(err?.data?.error || `Failed to upload files`);
         }
       }
 
       dispatch(setIsUploading(false));
       if (!hasError) {
-        toast.success('Files uploaded successfully');
+        toast.success(files.length === 1 ? 'File uploaded successfully' : `${files.length} files uploaded successfully`);
       }
       e.target.value = '';
     }

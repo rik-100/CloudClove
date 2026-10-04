@@ -9,6 +9,7 @@ import ShareModal from './ShareModal';
 import RenameModal from './RenameModal';
 import MoveModal from './MoveModal';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
+import { ChatWithPdfPanel } from '@/features/ai/components/ChatWithPdfPanel';
 import { useGetFilesQuery, useDeleteFileMutation } from '../api';
 import { useGetFoldersQuery, useGetFolderQuery, useDeleteFolderMutation } from '@/features/folders/api';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
@@ -52,6 +53,7 @@ const DriveView = ({ folderId }: DriveViewProps) => {
   const [renameItem, setRenameItem] = useState<any>(null);
   const [moveItem, setMoveItem] = useState<any>(null);
   const [deleteItem, setDeleteItem] = useState<any>(null);
+  const [chatPdfFile, setChatPdfFile] = useState<any>(null);
 
   const breadcrumbs = id
     ? folderData?.breadcrumbs || []
@@ -70,22 +72,33 @@ const DriveView = ({ folderId }: DriveViewProps) => {
   };
 
   return (
-    <div className="space-y-4">
-      {/* Breadcrumbs */}
-      <Breadcrumbs breadcrumbs={breadcrumbs} />
+    <div className="flex flex-col lg:flex-row gap-6 items-start">
+      <div className="flex-1 min-w-0 w-full space-y-4">
+        {/* Breadcrumbs */}
+        <Breadcrumbs breadcrumbs={breadcrumbs} />
 
-      {/* folder & files  */}
-      <FileGrid
-        folders={foldersData?.folders || []}
-        files={filesData?.files || []}
-        isLoading={isLoading}
-        onFolderClick={(folder) => router.push(`/drive/${folder.id}`)}
-        onPreviewFile={setPreviewFile}
-        onShareItem={setShareItem}
-        onRenameItem={setRenameItem}
-        onMoveItem={setMoveItem}
-        onDeleteItem={setDeleteItem}
-      />
+        {/* folder & files  */}
+        <FileGrid
+          folders={foldersData?.folders || []}
+          files={filesData?.files || []}
+          isLoading={isLoading}
+          onFolderClick={(folder) => router.push(`/drive/${folder.id}`)}
+          onPreviewFile={setPreviewFile}
+          onShareItem={setShareItem}
+          onChatWithPdf={setChatPdfFile}
+          onRenameItem={setRenameItem}
+          onMoveItem={setMoveItem}
+          onDeleteItem={setDeleteItem}
+        />
+      </div>
+
+      {/* Chat with PDF Panel on right side of same page */}
+      {chatPdfFile && (
+        <ChatWithPdfPanel
+          file={chatPdfFile}
+          onClose={() => setChatPdfFile(null)}
+        />
+      )}
 
       {/* Modals */}
       {previewFile && <FilePreview file={previewFile} onClose={() => setPreviewFile(null)} />}
