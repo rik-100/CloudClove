@@ -14,10 +14,24 @@ export interface ChatWithPdfRequest {
 export interface ChatWithPdfResponse {
   success: boolean;
   answer: string;
+  citations?: number[];
+  detailedCitations?: Array<{
+    file_id: string;
+    page_number: number;
+    chunk_id: string;
+    modality: string;
+  }>;
   chunks?: Array<{
+    chunkId?: string;
     chunkIndex: number;
+    pageNumber?: number;
+    modality?: string;
     similarity: number;
+    rerankScore?: number | null;
     contentPreview: string;
+    s3Key?: string | null;
+    fileId?: string | null;
+    fileName?: string | null;
   }>;
   fileId: string;
 }

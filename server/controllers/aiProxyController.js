@@ -118,12 +118,13 @@ export const chatWithPdf = async (req, res) => {
             }
         }
 
-        // 2. Forward chat query to AI microservice
+        // 2. Forward chat query to AI microservice with authenticated owner scope
         const response = await fetch(`${AI_SERVICE_URL}/api/ai/chat`, {
             method: "POST",
             headers: getAiHeaders(),
             body: JSON.stringify({
                 fileId: file.id,
+                ownerId: req.user.id,
                 fileName: file.name,
                 question: question.trim(),
                 history: Array.isArray(history) ? history : [],
